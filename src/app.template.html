@@ -199,6 +199,15 @@ dialog.sheet::backdrop { background: rgba(0, 0, 0, .45); }
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 2px 12px 2px 10px; border-radius: 999px; font-weight: 700; font-size: .9375rem; }
 .pill.yes { background: var(--accent-soft); color: var(--accent); }
 .pill.no { background: var(--surface-2); color: var(--ink-2); border: 1.5px solid var(--line); }
+.callout { margin: 20px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--accent-soft); color: var(--ink); border-inline-start: 4px solid var(--accent); }
+.about { margin-top: 12px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; }
+.about summary { min-height: 52px; padding: 12px 16px; display: flex; align-items: center; font-weight: 700; color: var(--accent); cursor: pointer; }
+.aboutbody { padding: 0 16px 16px; display: grid; gap: 12px; overflow-wrap: anywhere; }
+.aboutbody > * { min-width: 0; }
+.aboutbody h2 { font-size: 1.25rem; } .aboutbody h3 { font-size: 1.0625rem; margin-top: 8px; }
+.aboutbody .sub { color: var(--ink-2); font-weight: 700; }
+.aboutbody ol { margin: 0; padding-inline-start: 22px; display: grid; gap: 8px; }
+.aboutbody .sign { color: var(--ink-2); margin-top: 8px; }
 </style>
 
 <div id="app"></div>
@@ -260,6 +269,100 @@ dialog.sheet::backdrop { background: rgba(0, 0, 0, .45); }
     savedLocal: ['Saved on this device.', 'ഈ ഉപകരണത്തിൽ സേവ് ചെയ്തു.'],
     savedQueued: ['Saved on this device. It will be sent when a connection is available.', 'ഈ ഉപകരണത്തിൽ സേവ് ചെയ്തു. കണക്ഷൻ ലഭിക്കുമ്പോൾ അയയ്ക്കും.']
   };
+  /* About the programme (text supplied by Peace Home). English is a working translation. */
+  var ABOUT = {
+  "en": {
+    "title": "Peace Home – Kidney Disease Free Ongallur",
+    "sub": "Kidney Disease Prevention Programme",
+    "tag": "Taking precautions to avoid falling ill matters more than treatment after the illness.",
+    "p1": "The dialysis unit at Peace Home – Kidney and Life Care Centre provides the best treatment facilities for kidney patients, and also gives special importance to preventing kidney diseases and detecting them early. The special section started for this is the Kidney Disease Prevention Unit.",
+    "p2": "Kidney Disease Free Ongallur is a community initiative carried out under this unit. The aim of the project is to identify the risk of kidney disease early among the people of Ongallur Panchayath, and to make available the necessary tests, expert advice and follow-up care.",
+    "listHead": "What you get through this app:",
+    "items": [
+      [
+        "Health assessment",
+        "A simple questionnaire to understand the risk of kidney disease."
+      ],
+      [
+        "Risk identification",
+        "Identifying people in three groups: urgent testing, testing within a set period, and those who currently have no priority for special testing."
+      ],
+      [
+        "Testing facility",
+        "The necessary tests can be done at the Peace Home centre."
+      ],
+      [
+        "Expert advice and follow-up care",
+        "The test results are assessed by a nephrologist, who gives the necessary advice and follow-up guidance."
+      ]
+    ],
+    "noteLabel": "Please note:",
+    "note": "The questionnaire in this app is not for diagnosis. It is a first-level system to identify the risk of kidney disease and to find the people who need testing.",
+    "goalHead": "Our aim",
+    "goal": [
+      "To identify kidney disease early, prevent the disease, and reduce the need for dialysis as much as possible.",
+      "We can protect life through treatment; we can protect the kidneys through prevention.",
+      "Together, let us build a healthy, kidney-disease-free Ongallur."
+    ],
+    "sign": [
+      "Peace Home – Kidney and Life Care Centre",
+      "Kidney Disease Prevention Unit",
+      "Ongallur, Pattambi"
+    ]
+  },
+  "ml": {
+    "title": "പീസ് ഹോം – കിഡ്നി ഡിസീസ് ഫ്രീ ഓങ്ങല്ലൂർ",
+    "sub": "വൃക്കരോഗ പ്രതിരോധ പദ്ധതി",
+    "tag": "രോഗം വന്നതിനുശേഷമുള്ള ചികിത്സയേക്കാൾ പ്രധാനം രോഗം വരാതിരിക്കാനുള്ള മുൻകരുതലാണ്.",
+    "p1": "പീസ് ഹോം – കിഡ്നി ആൻഡ് ലൈഫ് കെയർ സെന്ററിൽ പ്രവർത്തിക്കുന്ന ഡയാലിസിസ് യൂണിറ്റ് വൃക്കരോഗികൾക്ക് മികച്ച ചികിത്സാസൗകര്യം ഒരുക്കുന്നതിനൊപ്പം, വൃക്കരോഗങ്ങൾ തടയുന്നതിനും നേരത്തേ കണ്ടെത്തുന്നതിനും പ്രത്യേക പ്രാധാന്യം നൽകുന്നു. ഇതിനായി ആരംഭിച്ചിട്ടുള്ള പ്രത്യേക വിഭാഗമാണ് Kidney Disease Prevention Unit (കിഡ്നി രോഗ പ്രതിരോധ യൂണിറ്റ്).",
+    "p2": "ഈ യൂണിറ്റിന്റെ ആഭിമുഖ്യത്തിൽ നടപ്പിലാക്കുന്ന ജനകീയ സംരംഭമാണ് ‘Kidney Disease Free Ongallur’. ഓങ്ങല്ലൂർ പഞ്ചായത്തിലെ ജനങ്ങളിൽ വൃക്കരോഗസാധ്യത നേരത്തേ തിരിച്ചറിഞ്ഞ് ആവശ്യമായ പരിശോധനയും വിദഗ്ധ നിർദേശങ്ങളും തുടർപരിചരണവും ലഭ്യമാക്കുകയാണ് പദ്ധതിയുടെ ലക്ഷ്യം.",
+    "listHead": "ഈ ആപ്പിലൂടെ നിങ്ങൾക്ക് ലഭിക്കുന്നത്:",
+    "items": [
+      [
+        "ആരോഗ്യ വിലയിരുത്തൽ",
+        "വൃക്കരോഗസാധ്യത മനസ്സിലാക്കുന്നതിനുള്ള ലളിതമായ ചോദ്യാവലി."
+      ],
+      [
+        "അപകടസാധ്യത തിരിച്ചറിയൽ",
+        "അടിയന്തര പരിശോധന, നിശ്ചിത കാലയളവിനുള്ളിലെ പരിശോധന, നിലവിൽ പ്രത്യേക പരിശോധനയ്ക്ക് മുൻഗണനയില്ലാത്തവർ എന്നിങ്ങനെ മൂന്ന് വിഭാഗങ്ങളായി തിരിച്ചറിയൽ."
+      ],
+      [
+        "പരിശോധനാ സൗകര്യം",
+        "ആവശ്യമായ പരിശോധനകൾ പീസ് ഹോം സെന്ററിൽ നടത്താനുള്ള സൗകര്യം."
+      ],
+      [
+        "വിദഗ്ധ നിർദേശവും തുടർപരിചരണവും",
+        "പരിശോധനാഫലങ്ങൾ നെഫ്രോളജിസ്റ്റിന്റെ വിലയിരുത്തലിന് വിധേയമാക്കി ആവശ്യമായ ഉപദേശങ്ങളും തുടർനിർദേശങ്ങളും ലഭ്യമാക്കൽ."
+      ]
+    ],
+    "noteLabel": "ശ്രദ്ധിക്കുക:",
+    "note": "ഈ ആപ്പിലെ ചോദ്യാവലി രോഗനിർണയത്തിനുള്ളതല്ല; വൃക്കരോഗസാധ്യത തിരിച്ചറിയുന്നതിനും പരിശോധന ആവശ്യമുള്ളവരെ കണ്ടെത്തുന്നതിനുമുള്ള പ്രാഥമിക സംവിധാനമാണ്.",
+    "goalHead": "നമ്മുടെ ലക്ഷ്യം",
+    "goal": [
+      "വൃക്കരോഗം നേരത്തേ തിരിച്ചറിയുക, രോഗം തടയുക, ഡയാലിസിസിന്റെ ആവശ്യകത പരമാവധി കുറയ്ക്കുക.",
+      "ചികിത്സയിലൂടെ ജീവിതം സംരക്ഷിക്കാം; പ്രതിരോധത്തിലൂടെ വൃക്കകളെ സംരക്ഷിക്കാം.",
+      "നമുക്കൊരുമിച്ച് ആരോഗ്യകരമായ, വൃക്കരോഗമുക്തമായ ഒരു ഓങ്ങല്ലൂർ സൃഷ്ടിക്കാം."
+    ],
+    "sign": [
+      "പീസ് ഹോം – കിഡ്നി ആൻഡ് ലൈഫ് കെയർ സെന്റർ",
+      "കിഡ്നി രോഗ പ്രതിരോധ യൂണിറ്റ്",
+      "ഓങ്ങല്ലൂർ, പട്ടാമ്പി"
+    ]
+  }
+};
+  var ABOUT_UI = { summary: ['About this programme', 'പദ്ധതിയെക്കുറിച്ച്'] };
+  /* remember whether the section is open, because the page redraws when the language changes */
+  document.addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('about')) S.aboutOpen = e.target.open; }, true);
+  function aboutHTML() {
+    var i = S.lang === 'ml' ? 1 : 0, A = ABOUT[i ? 'ml' : 'en'];
+    return '<p class="callout" role="note"><b>' + esc(A.noteLabel) + '</b> ' + esc(A.note) + '</p>' +
+      '<details class="about"' + (S.aboutOpen ? ' open' : '') + '><summary>' + ABOUT_UI.summary[i] + '</summary><div class="aboutbody">' +
+      '<h2>' + esc(A.title) + '</h2><p class="sub">' + esc(A.sub) + '</p><p><i>' + esc(A.tag) + '</i></p>' +
+      '<p>' + esc(A.p1) + '</p><p>' + esc(A.p2) + '</p><p><b>' + esc(A.listHead) + '</b></p>' +
+      '<ol>' + A.items.map(function (x) { return '<li><b>' + esc(x[0]) + ':</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ol>' +
+      '<h3>' + esc(A.goalHead) + '</h3>' + A.goal.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') +
+      '<p class="sign">' + A.sign.map(esc).join('<br>') + '</p></div></details>';
+  }
   function t(k) { return T[k][S.lang === 'ml' ? 1 : 0]; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function lab(x) { return S.lang === 'ml' ? x.ml : x.en; }
@@ -308,7 +411,7 @@ dialog.sheet::backdrop { background: rgba(0, 0, 0, .45); }
   function welcome() {
     return '<div class="app">' + topbar(false) +
       '<main class="screen"><div class="eyebrow" style="margin-top:8px;color:var(--ink-2)">' + t('brandSub') + '</div><h1 class="title" id="pagehead" tabindex="-1">' + t('wTitle') + '</h1><p class="lead">' + t('wLead') + '</p>' +
-      '<div class="group" style="margin-top:24px">' +
+      aboutHTML() + '<div class="group" style="margin-top:24px">' +
       '<button class="row" role="checkbox" aria-checked="' + S.consent + '" data-act="toggle" data-v="consent"><span class="lbl">' + t('consent') + '</span><span class="tick box">' + ICON.check + '</span></button>' +
       '<button class="row" role="checkbox" aria-checked="' + S.assisted + '" data-act="toggle" data-v="assisted"><span class="lbl">' + t('assisted') + '</span><span class="tick box">' + ICON.check + '</span></button></div>' +
       '<p class="footer" style="text-align:left;padding-top:20px">' + t('note') + '</p></main>' +
